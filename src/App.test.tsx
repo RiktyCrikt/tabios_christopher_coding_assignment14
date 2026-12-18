@@ -1,9 +1,23 @@
-import React from 'react';
-import { render, screen } from '@testing-library/react';
-import App from './App';
+import { render, screen } from "@testing-library/react";
+import App from "./App";
 
-test('renders learn react link', () => {
+jest.mock("react-component-library", () => ({
+  Button: ({ label }: any) => <button>{label}</button>,
+
+  Card: ({ heading, children }: any) => (
+    <div>
+      <h3>{heading}</h3>
+      {children}
+    </div>
+  ),
+}));
+
+test("renders portfolio sections", () => {
   render(<App />);
-  const linkElement = screen.getByText(/learn react/i);
-  expect(linkElement).toBeInTheDocument();
+
+  expect(screen.getByText("Christopher Tabios")).toBeInTheDocument();
+  expect(screen.getByText("My Work")).toBeInTheDocument();
+  expect(screen.getByText("My Skills")).toBeInTheDocument();
+  expect(screen.getByRole("heading", { name: "Resources" })).toBeInTheDocument();
+  expect(screen.getByText("Developer Setup")).toBeInTheDocument();
 });

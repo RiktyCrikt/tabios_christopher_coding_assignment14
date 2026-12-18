@@ -1,46 +1,74 @@
-# Getting Started with Create React App
+# Assignment 14 - Portfolio Website
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+## Description
 
-## Available Scripts
+This project is a portfolio website showcasing the coursework, skills, resources, and developer setup I have developed throughout my web development program.
 
-In the project directory, you can run:
+The website was built using Create React App, TypeScript, and the reusable React component library developed in previous assignments.
 
-### `npm start`
+## Technologies Used
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in the browser.
+- React
+- TypeScript
+- CSS
+- Styled Components
+- Docker
+- Nginx
+- GitHub Actions
 
-The page will reload if you make edits.\
-You will also see any lint errors in the console.
+## Running the Application
 
-### `npm test`
+### Prerequisites
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+- Docker Desktop installed and running.
 
-### `npm run build`
+### Step 1: Build the Docker Image
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+```bash
+docker build -t assignment14 .
+```
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+### Step 2: Run the Docker Container
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+```bash
+docker run -d --name tabios_christopher_coding_assignment14 -p 127.0.0.1:5575:5575 assignment14
+```
 
-### `npm run eject`
+### Step 3: Access the Website
 
-**Note: this is a one-way operation. Once you `eject`, you can’t go back!**
+Open a web browser and navigate to:
 
-If you aren’t satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+http://localhost:5575
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you’re on your own.
+### Step 4: Stop and Remove the Container
 
-You don’t have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn’t feel obligated to use this feature. However we understand that this tool wouldn’t be useful if you couldn’t customize it when you are ready for it.
+```bash
+docker stop tabios_christopher_coding_assignment14
+docker rm tabios_christopher_coding_assignment14
+```
 
-## Learn More
+## Docker Configuration
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+- Container name: `tabios_christopher_coding_assignment14`
+- Working directory: `/tabios_christopher_final_site`
+- Port: `5575`
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+Docker uses a multi-stage build to generate an optimized React production build and serve it using Nginx.
+
+## CI/CD Process
+
+GitHub Actions automates the continuous integration process whenever code is pushed to the main branch or a pull request is created.
+
+The pipeline performs the following steps:
+
+1. Checks out the repository.
+2. Installs project dependencies.
+3. Checks TypeScript for errors.
+4. Runs automated tests.
+5. Generates an optimized production build.
+
+Docker provides a consistent and repeatable delivery process by packaging and serving the production application in a container. The container is built and deployed locally using the commands above.
+
+## Author
+
+Christopher Tabios
